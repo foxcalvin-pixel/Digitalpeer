@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ConnectWell — After Hours Support</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1b1e;--surface:#141f22;--card:#1b2c30;--card2:#1f3337;
+  --teal:#2a9d8f;--mint:#3dbfa0;--warm:#e9c46a;--text:#e4eeec;
+  --muted:#6e9a96;--soft:#a8c5c1;
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+body{display:flex;align-items:center;justify-content:center;padding:12px;min-height:100vh}
+.phone{width:100%;max-width:390px;background:var(--surface);border-radius:36px;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.05);
+  display:flex;flex-direction:column;min-height:700px}
+.sbar{display:flex;justify-content:space-between;padding:14px 24px 6px;font-size:12px;color:var(--muted);font-weight:500}
+.pbar{height:3px;background:rgba(255,255,255,0.07)}
+.pfill{height:100%;background:var(--teal);transition:width 0.5s;border-radius:2px}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.on{display:flex;animation:fin 0.35s cubic-bezier(0.22,1,0.36,1)}
+@keyframes fin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* S1 LANDING */
+.s1-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;text-align:center}
+.bigtime{font-family:'DM Serif Display',serif;font-size:72px;line-height:1;letter-spacing:-3px;color:var(--text);margin-bottom:4px}
+.timelabel{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:32px}
+.scenepara{font-size:15px;line-height:1.8;color:var(--soft);margin-bottom:28px;font-weight:300}
+.scenepara strong{color:var(--warm);font-weight:500}
+.notif-card{width:100%;background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:18px;
+  padding:14px 16px;display:flex;gap:12px;align-items:flex-start;text-align:left;margin-bottom:28px}
+.notif-icon{font-size:22px;flex-shrink:0}
+.notif-app{font-size:10px;color:var(--mint);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.notif-text{font-size:13px;color:var(--soft);line-height:1.55}
+.btn-p{background:var(--teal);border:none;border-radius:50px;padding:15px 28px;font-family:'DM Sans',sans-serif;
+  font-size:15px;font-weight:500;color:#fff;cursor:pointer;width:100%;margin-bottom:10px;transition:opacity 0.15s}
+.btn-p:hover{opacity:0.85}
+.btn-g{background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:50px;padding:12px 24px;
+  font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);cursor:pointer;width:100%;transition:all 0.15s}
+.btn-g:hover{border-color:var(--muted);color:var(--text)}
+
+/* S2 HOME */
+.app-hdr{padding:16px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.app-logo{font-size:10px;color:var(--mint);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:4px}
+.app-greet{font-size:19px;font-weight:500;color:var(--text)}
+.app-greet span{color:var(--muted);font-weight:300}
+.offline-banner{margin:12px 14px 0;background:rgba(233,196,106,0.1);border:1px solid rgba(233,196,106,0.22);
+  border-radius:14px;padding:11px 14px;font-size:12.5px;color:#c9a84c;line-height:1.6}
+.offline-banner strong{display:block;font-weight:500;margin-bottom:2px;color:var(--warm)}
+.slabel{padding:16px 20px 6px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.mod-list{padding:0 12px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;flex:1;padding-bottom:16px;scrollbar-width:none}
+.mod-card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:14px 15px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s}
+.mod-card:hover{background:var(--card2);border-color:rgba(42,157,143,0.35);transform:translateX(3px)}
+.mod-card.hl{border-color:rgba(42,157,143,0.45);background:rgba(42,157,143,0.07)}
+.modico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.mod-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.mod-desc{font-size:12px;color:var(--muted);line-height:1.4}
+.mod-badge{font-size:10px;background:rgba(42,157,143,0.18);color:var(--mint);border-radius:50px;
+  padding:2px 9px;margin-top:5px;display:inline-block}
+.mod-arr{color:var(--muted);font-size:16px;margin-left:auto}
+.peer-note{margin:0 12px 14px;background:var(--card);border:1px solid rgba(255,255,255,0.05);border-radius:14px;
+  padding:12px 14px;font-size:12.5px;color:var(--muted);line-height:1.6;flex-shrink:0}
+.peer-note strong{color:var(--soft)}
+
+/* S3 MODULE */
+.mod-hdr{padding:13px 15px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.back-btn{background:var(--card);border:none;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;
+  justify-content:center;color:var(--muted);cursor:pointer;font-size:16px;font-family:inherit;flex-shrink:0}
+.mod-hdr-title{font-size:14px;font-weight:500;color:var(--text)}
+.mod-body{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.mod-ico{font-size:36px;text-align:center}
+.mod-hl{font-family:'DM Serif Display',serif;font-size:21px;line-height:1.35;color:var(--text);text-align:center}
+.mod-intro{font-size:13.5px;line-height:1.8;color:var(--soft);font-weight:300}
+.mod-blk{background:var(--card);border-radius:14px;padding:14px 15px;border-left:3px solid var(--teal);border-radius:0}
+.mod-blk-t{font-size:12px;font-weight:500;color:var(--mint);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px}
+.mod-blk-b{font-size:13px;line-height:1.65;color:var(--soft)}
+.quote-blk{border-left:2px solid rgba(255,255,255,0.15);padding-left:14px}
+.quote-t{font-size:13.5px;font-style:italic;color:var(--soft);line-height:1.7}
+.quote-a{font-size:11px;color:var(--muted);margin-top:6px}
+.breathe-box{background:rgba(42,157,143,0.08);border:1px solid rgba(42,157,143,0.2);border-radius:14px;padding:20px;text-align:center}
+.breathe-t{font-size:12px;color:var(--mint);margin-bottom:14px;font-weight:500;text-transform:uppercase;letter-spacing:1px}
+.breathe-c{width:80px;height:80px;border-radius:50%;border:1.5px solid var(--teal);margin:0 auto 12px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mint);
+  animation:brth 8s infinite ease-in-out}
+@keyframes brth{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.2);opacity:1}}
+.breathe-l{font-size:11px;color:var(--muted)}
+.checklist{display:flex;flex-direction:column;gap:8px}
+.chk-lbl{font-size:12px;color:var(--muted);margin-bottom:2px}
+.chk-item{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:12px;
+  padding:11px 13px;cursor:pointer;transition:opacity 0.2s;border:1px solid rgba(255,255,255,0.05)}
+.chk-item.done{opacity:0.45}
+.chk-box{width:19px;height:19px;border-radius:5px;border:1.5px solid rgba(255,255,255,0.2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;margin-top:1px;transition:all 0.2s}
+.chk-item.done .chk-box{background:var(--teal);border-color:var(--teal)}
+.chk-text{font-size:13px;color:var(--soft);line-height:1.5}
+.mod-ftr{padding:13px 15px;border-top:1px solid rgba(255,255,255,0.05);flex-shrink:0}
+
+/* S4 FEELING */
+.feel-inner{flex:1;padding:26px 20px 18px;display:flex;flex-direction:column;gap:16px}
+.feel-q{font-family:'DM Serif Display',serif;font-size:23px;line-height:1.35;color:var(--text)}
+.feel-sub{font-size:13px;color:var(--muted)}
+.feel-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1}
+.feel-btn{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:15px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;font-family:'DM Sans',sans-serif;
+  font-size:13px;color:var(--soft);transition:all 0.2s}
+.feel-btn .fi{font-size:24px}
+.feel-btn:hover{border-color:rgba(42,157,143,0.4);color:var(--text)}
+.feel-btn.on{background:rgba(42,157,143,0.14);border-color:var(--mint);color:var(--text)}
+
+/* S5 CLOSE */
+.close-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 24px 20px;text-align:center;gap:20px}
+.close-ico{font-size:48px}
+.close-hl{font-family:'DM Serif Display',serif;font-size:24px;line-height:1.35;color:var(--text)}
+.close-body{font-size:14px;line-height:1.85;color:var(--muted);max-width:270px}
+.close-body strong{color:var(--soft)}
+.close-q{font-size:14px;font-style:italic;color:var(--mint);border-left:2px solid var(--teal);
+  padding-left:14px;text-align:left;line-height:1.6;width:100%;max-width:290px}
+.fac-tip{background:rgba(233,196,106,0.08);border:1px solid rgba(233,196,106,0.2);border-radius:14px;
+  padding:13px 15px;text-align:left;width:100%;max-width:290px}
+.fac-lbl{font-size:10px;color:var(--warm);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;font-weight:500}
+.fac-txt{font-size:12.5px;color:#c9a84c;line-height:1.6}
+.restart-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:50px;
+  padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);cursor:pointer;
+  width:100%;max-width:290px;transition:all 0.2s}
+.restart-btn:hover{border-color:var(--muted);color:var(--text)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="sbar"><span>11:52 PM</span><span style="color:var(--mint);font-size:11px">ConnectWell</span></div>
+
+  <!-- S1 LANDING -->
+  <div class="screen on" id="s1">
+    <div class="pbar"><div class="pfill" style="width:8%"></div></div>
+    <div class="s1-body">
+      <div class="bigtime">11:52</div>
+      <div class="timelabel">Tuesday night</div>
+      <p class="scenepara">
+        You find out in <strong>48 hours</strong> you're entering residential treatment.<br><br>
+        You can't sleep. Your mind won't stop.<br><br>
+        You open the app — not sure why. Maybe just to feel less alone.
+      </p>
+      <div class="notif-card">
+        <div class="notif-icon">🌿</div>
+        <div>
+          <div class="notif-app">ConnectWell</div>
+          <div class="notif-text">Peer workers are offline right now — but support is still here. Tap to explore what's waiting for you.</div>
+        </div>
+      </div>
+      <button class="btn-p" onclick="go('s2')">Open the app</button>
+      <button class="btn-g" onclick="go('s2')">I'm not sure I want to</button>
+    </div>
+  </div>
+
+  <!-- S2 HOME -->
+  <div class="screen" id="s2">
+    <div class="pbar"><div class="pfill" style="width:28%"></div></div>
+    <div class="app-hdr">
+      <div class="app-logo">ConnectWell</div>
+      <div class="app-greet">Good evening. <span>You're not alone.</span></div>
+    </div>
+    <div class="offline-banner">
+      <strong>Peer workers available 9am – 5pm</strong>
+      A peer worker will see your message first thing tomorrow. These modules were made for exactly this moment.
+    </div>
+    <div class="slabel">For right now</div>
+    <div class="mod-list">
+      <div class="mod-card hl" onclick="openMod('scared')">
+        <div class="modico" style="background:rgba(233,196,106,0.12)">😰</div>
+        <div class="modtxt">
+          <div class="mod-title">I'm scared about going in</div>
+          <div class="mod-desc">What to expect. What's normal to feel.</div>
+          <div class="mod-badge">Start here</div>
+        </div>
+        <div class="mod-arr">›</div>
+      </div>
+      <div class="mod-card" onclick="openMod('nights')">
+        <div class="modico" style="background:rgba(42,157,143,0.1)">🌙</div>
+        <div class="modtxt">
+          <div class="mod-title">Nights are the hardest</div>
+          <div class="mod-desc">Why your mind races — and what helps.</div>
+        </div>
+        <div class="mod-arr">›</div>
+      </div>
+      <div class="mod-card" onclick="openMod('leaving')">
+        <div class="modico" style="background:rgba(224,122,95,0.1)">🚪</div>
+        <div class="modtxt">
+          <div class="mod-title">What if I want to leave?</div>
+          <div class="mod-desc">Most people feel this. Here's what that's like.</div>
+        </div>
+        <div class="mod-arr">›</div>
+      </div>
+      <div class="mod-card" onclick="openMod('breathe')">
+        <div class="modico" style="background:rgba(61,191,160,0.08)">🫁</div>
+        <div class="modtxt">
+          <div class="mod-title">Calm your body right now</div>
+          <div class="mod-desc">A 2-minute breathing exercise. No thinking required.</div>
+        </div>
+        <div class="mod-arr">›</div>
+      </div>
+      <div class="peer-note">🧡 <strong>A peer worker will respond in the morning.</strong> They've been where you are. Leave them a note now — they'll reply when they're online.</div>
+    </div>
+  </div>
+
+  <!-- S3 MODULE -->
+  <div class="screen" id="s3">
+    <div class="pbar"><div class="pfill" style="width:58%"></div></div>
+    <div class="mod-hdr">
+      <button class="back-btn" onclick="go('s2')">←</button>
+      <div class="mod-hdr-title" id="modTitle">Module</div>
+    </div>
+    <div class="mod-body" id="modBody"></div>
+    <div class="mod-ftr">
+      <button class="btn-p" onclick="go('s4')">How am I feeling? →</button>
+    </div>
+  </div>
+
+  <!-- S4 FEELING -->
+  <div class="screen" id="s4">
+    <div class="pbar"><div class="pfill" style="width:80%"></div></div>
+    <div class="feel-inner">
+      <div class="feel-q">What are you feeling right now?</div>
+      <div class="feel-sub">Tap everything that's true — no wrong answer.</div>
+      <div class="feel-grid">
+        <button class="feel-btn" onclick="this.classList.toggle('on')"><div class="fi">😟</div>Anxious</button>
+        <button class="feel-btn" onclick="this.classList.toggle('on')"><div class="fi">😮‍💨</div>A bit calmer</button>
+        <button class="feel-btn" onclick="this.classList.toggle('on')"><div class="fi">😔</div>Not ready</button>
+        <button class="feel-btn" onclick="this.classList.toggle('on')"><div class="fi">💚</div>Less alone</button>
+        <button class="feel-btn" onclick="this.classList.toggle('on')"><div class="fi">😶</div>Numb</button>
+        <button class="feel-btn" onclick="this.classList.toggle('on')"><div class="fi">🌿</div>Hopeful</button>
+      </div>
+    </div>
+    <div style="padding:13px 15px;border-top:1px solid rgba(255,255,255,0.05)">
+      <button class="btn-p" onclick="go('s5')">That's where I'm at →</button>
+    </div>
+  </div>
+
+  <!-- S5 CLOSE -->
+  <div class="screen" id="s5">
+    <div class="pbar"><div class="pfill" style="width:100%"></div></div>
+    <div class="close-inner">
+      <div class="close-ico">🌿</div>
+      <div class="close-hl">This is where peer work lives.</div>
+      <div class="close-body">
+        At 11pm on a Tuesday.<br>
+        When no one's available to answer.<br>
+        In a module built by someone who's been there.<br><br>
+        <strong>A human voice — recorded, ready, waiting.</strong>
+      </div>
+      <div class="close-q">"The peer worker can't be there at midnight — but their experience can be. That's the whole point."</div>
+      <div class="fac-tip">
+        <div class="fac-lbl">💛 Facilitator prompt</div>
+        <div class="fac-txt">Ask the room: <em>"Which module did you open first — and why?"</em> Then connect their answer to how we design after-hours support.</div>
+      </div>
+      <button class="restart-btn" onclick="restart()">↩ Start again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var mods = {
+  scared:{
+    title:"I'm scared about going in",
+    html:'<div class="mod-ico">😰</div><div class="mod-hl">Scared is the right feeling for this moment.</div><p class="mod-intro">If you weren\'t scared, something would be off. Going into residential treatment is one of the biggest things a person can do. Your nervous system is doing exactly what it should.</p><div class="mod-blk"><div class="mod-blk-t">What the first 24 hours look like</div><div class="mod-blk-b">You\'ll check in, meet a few people, get shown around. There\'s paperwork. Someone will ask how you\'re feeling. You don\'t have to have the answer. Most people describe day one as surreal but okay.</div></div><div class="mod-blk"><div class="mod-blk-t">What\'s normal to feel</div><div class="mod-blk-b">Wanting to turn around. Feeling numb. Crying in the bathroom. Laughing at something unexpected. All of it, all at once. You\'re not broken — you\'re arriving.</div></div><div class="quote-blk"><div class="quote-t">"I thought I had to feel ready before I went in. I didn\'t. Nobody does. Readiness comes after — not before."</div><div class="quote-a">— Peer worker, ConnectWell</div></div>'
+  },
+  nights:{
+    title:"Nights are the hardest",
+    html:'<div class="mod-ico">🌙</div><div class="mod-hl">Your mind is loud right now. That\'s expected.</div><p class="mod-intro">There\'s a reason 11pm hits differently. During the day there\'s distraction. At night, there\'s just you and the noise. This isn\'t a sign something is wrong with you.</p><div class="mod-blk"><div class="mod-blk-t">Why nights amplify everything</div><div class="mod-blk-b">Your brain is wired to problem-solve. When there\'s uncertainty it runs loops trying to find answers that don\'t exist yet. The loop isn\'t useful — but it is normal.</div></div><div class="breathe-box"><div class="breathe-t">Try this right now</div><div class="breathe-c">breathe</div><div class="breathe-l">In for 4 · Hold 4 · Out for 6 · Repeat</div></div><div class="quote-blk"><div class="quote-t">"I used to think I had to fix the feeling. Now I just try to get to morning. Morning is manageable."</div><div class="quote-a">— Peer worker, ConnectWell</div></div>'
+  },
+  leaving:{
+    title:"What if I want to leave?",
+    html:'<div class="mod-ico">🚪</div><div class="mod-hl">Most people want to leave in the first 72 hours.</div><p class="mod-intro">This is one of the most important things to know going in. The urge to leave doesn\'t mean you made the wrong decision — it almost always means treatment is starting to work.</p><div class="mod-blk"><div class="mod-blk-t">Why it happens</div><div class="mod-blk-b">When the substance is removed and there\'s quiet, the feelings it was covering start to surface. Your brain reads discomfort as danger. Leaving feels like relief — but it\'s avoidance.</div></div><div class="checklist"><div class="chk-lbl">If you feel like leaving, try these first:</div><div class="chk-item" onclick="this.classList.toggle(\'done\')"><div class="chk-box">✓</div><div class="chk-text">Tell one person on staff — just that you\'re struggling</div></div><div class="chk-item" onclick="this.classList.toggle(\'done\')"><div class="chk-box">✓</div><div class="chk-text">Give it one more hour before deciding anything</div></div><div class="chk-item" onclick="this.classList.toggle(\'done\')"><div class="chk-box">✓</div><div class="chk-text">Open this module again and read from the top</div></div></div><div class="quote-blk"><div class="quote-t">"I nearly left on day two. I\'m so glad someone just sat with me without trying to fix it. That\'s all it took."</div><div class="quote-a">— Peer worker, ConnectWell</div></div>'
+  },
+  breathe:{
+    title:"Calm your body right now",
+    html:'<div class="mod-ico">🫁</div><div class="mod-hl">Two minutes. No thinking required.</div><p class="mod-intro">You don\'t need to feel calm to do this. Just follow along. Your body does the rest.</p><div class="breathe-box"><div class="breathe-t">Box breathing — follow the circle</div><div class="breathe-c" style="width:90px;height:90px">breathe</div><div class="breathe-l">In 4 · Hold 4 · Out 6 · Repeat</div></div><div class="mod-blk"><div class="mod-blk-t">Why this works</div><div class="mod-blk-b">Slow exhales activate your parasympathetic nervous system — your body\'s natural calm mode. You\'re not suppressing fear. You\'re giving your nervous system a moment to land.</div></div><div class="mod-blk"><div class="mod-blk-t">After this, try grounding</div><div class="mod-blk-b">Feet flat on the floor. Feel the weight of your body. Name five things you can see. Peer workers use this all the time.</div></div><div class="quote-blk"><div class="quote-t">"I didn\'t believe breathing could do anything. Then I tried it at 2am in treatment. It got me to 2:05. That was enough."</div><div class="quote-a">— Peer worker, ConnectWell</div></div>'
+  }
+};
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+}
+function openMod(key){
+  var m=mods[key];
+  document.getElementById('modTitle').textContent=m.title;
+  document.getElementById('modBody').innerHTML=m.html;
+  go('s3');
+}
+function restart(){
+  document.querySelectorAll('.feel-btn').forEach(function(b){b.classList.remove('on')});
+  document.querySelectorAll('.chk-item').forEach(function(c){c.classList.remove('done')});
+  go('s1');
+}
+</script>
+</body>
+</html>
